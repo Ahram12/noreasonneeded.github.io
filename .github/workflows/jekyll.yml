@@ -49,7 +49,7 @@ jobs:
         # runner against a hardcoded list of GitHub-hosted images, so a
         # pin older than the current ubuntu-latest fails with "detected
         # as self-hosted". Bump this when that happens.
-        uses: ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199
+        uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f
         with:
           # Version comes from .ruby-version (3.4.1). Gemfile.lock was
           # resolved on 3.4 and pulls in activesupport 8.x, which needs
