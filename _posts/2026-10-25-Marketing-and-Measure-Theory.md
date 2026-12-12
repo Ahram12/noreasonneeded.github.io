@@ -3,7 +3,7 @@ layout: post
 title: "Saturation Curves with Multi-Rate Decay"
 date: 2026-10-25 10:00:00 -0700
 categories: mathematics
-description: "Characterising the concave and S-shaped saturation curves as mixtures, why the ill-posedness of Laplace inversion makes the concave case hard to identify from noisy data, and what to do about it when modelling."
+description: "Characterizing the concave and S-shaped saturation curves as mixtures, why the ill-posedness of Laplace inversion makes the concave case hard to identify from noisy data, and what to do about it when modeling."
 ---
 
 ## Contents
@@ -64,7 +64,7 @@ Note that the above implies that $\mu$ is a sigma-finite Radon measure. Define $
 {: .no_toc}
 
 <div class="lemma"> 
-Suppose we have a finite Borel measure on a compact metric space $X$, then we can approximate it by atomic measures on X. Concretely, if $\mu$ is a finite Borel measure on a compact metric space $X$ there exists a sequence of distinct points $x^{m}_{k} \in X$ and positive weights $w^{m}_{k}$ such that
+Suppose we have a finite Borel measure on a compact metric space $X$, then we can approximate it by atomic measures on $X$. Concretely, if $\mu$ is a finite Borel measure on a compact metric space $X$ there exists a sequence of distinct points $x^{m}_{k} \in X$ and positive weights $w^{m}_{k}$ such that
 
 $$\mu_{m} = \sum_{k=1}^{N_{m}}w^{m}_{k}\delta_{x^{m}_k} \xrightarrow{*} \mu, $$
 as $m \rightarrow \infty$.
@@ -168,9 +168,9 @@ $$ A - f(t) = \int_{0}^{\infty}e^{-tx}\mu(dx) $$
 
 $$\frac{f(t)}{A} = 1 - \mathop{\mathbb{E}}(e^{-tB}), \ \ B \sim \frac{\mu}{A}.$$
 
-So, we can think of our Concave case as mixtures of exponential distributions whose rates are draws from our re-scaled measure $\mu$ and whose curve is the expectation. Putting our observations together, our problem now becomes identifying $\mu$ given our measurements pairs of spend data vs. returns. This however is known to be an ill-posed problem: up to scaling, we are essentially asking if we can invert a Laplace transform using data only from the real-line, which although possible (the Post-Widder Inversion Formula<sup id="cite-6"><a href="#ref-6">6</a></sup> for example), numerical methods are well known to be ill-posed due to small perturbations in data leading to drastically different outcomes<sup id="cite-7"><a href="#ref-7">7</a></sup>. 
+So, we can think of our Concave case as mixtures of exponential distributions whose rates are draws from our re-scaled measure $\mu$ and whose curve is the expectation. Putting our observations together, our problem now becomes identifying $\mu$ given our measurement pairs of spend data vs. returns. This however is known to be an ill-posed problem: up to scaling, we are essentially asking if we can invert a Laplace transform using data only from the real-line, which although possible (the Post-Widder Inversion Formula<sup id="cite-6"><a href="#ref-6">6</a></sup> for example), numerical methods are well known to be ill-posed due to small perturbations in data leading to drastically different outcomes<sup id="cite-7"><a href="#ref-7">7</a></sup>. 
 
-Thus, because marketing data, even in cases with large variations in spend (to make matters worse, in practice we typically do not see large variations in spend), are assuredly noisy, such exact methods are not promising. This gives a more another explanation, in addition to marketer intuition, as to why identification of saturation curves is difficult. All hope is not lost however, instead we turn this into an estimation problem, which we discuss at the end of this note.
+Thus, because marketing data, even in cases with large variations in spend (to make matters worse, in practice we typically do not see large variations in spend), are assuredly noisy, such exact methods are not promising. This gives another explanation, in addition to marketer intuition, as to why identification of saturation curves is difficult. All hope is not lost however, instead we turn this into an estimation problem, which we discuss at the end of this note.
  <br>
 
 ### 2.2 S-shaped saturation curves {#s-shaped}
@@ -189,19 +189,19 @@ Let $\mathcal{D} = \{ \sum_{i \in S}f_{i} \}$ where $f_{i} = a_{i} \sigma(b_{i}(
 
 <div class="proof">
 <br>
-Choose $f \in C^{*}(K)$ and let $K = [\alpha,\beta]$ for some $\alpha, \beta \in \mathbb{R}$. Fix $\epsilon > 0$ and choose $\delta > 0$ such that $\left| f(x) - f(y) \right| < \epsilon$ if $\left| x - y \right| < \delta$. Define a partition $P_{\delta} = \{p_{0} = \alpha, p_{1}, ...,p_{N-1} = \beta\}$ of $K$ such that the difference between any successive $p_{i}$ is equal to $ h <\delta$. Define
+Choose $f \in C^{*}(K)$ and let $K = [\alpha,\beta]$ for some $\alpha, \beta \in \mathbb{R}$. Fix $\varepsilon > 0$ and choose $\delta > 0$ such that $\left| f(x) - f(y) \right| < \varepsilon$ if $\left| x - y \right| < \delta$. Define a partition $P_{\delta} = \{p_{0} = \alpha, p_{1}, ...,p_{N-1} = \beta\}$ of $K$ such that the difference between any successive $p_{i}$ is equal to $ h <\delta$. Define
 $$g(x) = \sum_{j = 1}^{N - 1}c_{j}\mathbb{1}_{\{x \geq p_{j}\}} + f(\alpha),$$
 where $c_{j} = f(p_{j}) - f(p_{j - 1})$. Observe that $g$ is monotonically increasing and if $x_{0} \in [p_{s - 1}, p_{s})$ then $g(x_{0}) = f(p_{s - 1})$. Hence,
-$$\sup_{x \in K} \left| f - g\right| < \epsilon.$$
+$$\sup_{x \in K} \left| f - g\right| < \varepsilon.$$
  <br>
  <br>
 Next, define $G(x) = \sum_{j = 1}^{N - 1}c_{j}\sigma(w(x - p_{j})) + f(\alpha)$ for positive $w \in \mathbb{R}$ and observe that the inequality
 $$\left|\mathbb{1}_{\{x \geq 0\}} - \sigma(x) \right| \leq e^{-\left| x \right|}$$
 implies that 
 $$\left| g(x) - G(x) \right| \leq \sum_{j}c_{j}e^{-\left| w(x - p_{j}) \right|} .$$
-Fix $x_{0} \in [p_{s - 1}, p_{s})$ and observe that if we sum the contribution from every $j \neq s - 1, s$ in the sum it is at most $(f(\beta) - f(\alpha))e^{-wh}$ and the terms $j = s - 1, s$ contribute at most $2\epsilon$ together. So altogether, 
-$$\sup_{x \in K} \left| f - G \right| < \epsilon + 2\epsilon + (f(\beta) - f(\alpha))e^{-wh} = 3\epsilon + (f(\beta) - f(\alpha))e^{-wh}.$$
-If we choose $w > \frac{1}{h}\log(\frac{f(\beta) - f(\alpha)}{\epsilon})$, the overall supremum is $O(\epsilon)$ and the result follows. 
+Fix $x_{0} \in [p_{s - 1}, p_{s})$ and observe that if we sum the contribution from every $j \neq s - 1, s$ in the sum it is at most $(f(\beta) - f(\alpha))e^{-wh}$ and the terms $j = s - 1, s$ contribute at most $2\varepsilon$ together. So altogether, 
+$$\sup_{x \in K} \left| f - G \right| < \varepsilon + 2\varepsilon + (f(\beta) - f(\alpha))e^{-wh} = 3\varepsilon + (f(\beta) - f(\alpha))e^{-wh}.$$
+If we choose $w > \frac{1}{h}\log(\frac{f(\beta) - f(\alpha)}{\varepsilon})$, the overall supremum is $O(\varepsilon)$ and the result follows. 
  <br>
 </div>
 
@@ -214,7 +214,7 @@ In a similar vein to the Concave case, it again makes sense for practitioners to
 
 * $f$ has a finite asymptote at $\infty$
 
-Next, observe that the members of both familes can be described conveniently in terms of the sigmoid function, in particular: 
+Next, observe that the members of both families can be described conveniently in terms of the sigmoid function, in particular: 
 
 * **Hill**: $H(x) = \frac{ax^{n}}{k^{n} + x^{n}}$, for $a \geq 0, k > 0,  n > 1$, so, $H(x) = a \cdot \sigma(n(\log x - \log k))$ 
 
@@ -223,7 +223,7 @@ Next, observe that the members of both familes can be described conveniently in 
 
 In the Hill case, our argument needs a slight adjustment. The lemma applies in $z = \log(x)$ on $[\log(\alpha), \log(\beta)]$, and hence compact intervals of $[\alpha, \beta] \subset (0, \infty)$. We can extend to $0$ however through monotonicity: if $f$ is the function we are approximating then since $f(0) = 0$ we can take our approximating sum sufficiently small on $[0, \delta]$ for any $\delta > 0$ ensuring they are close. 
 
-Continuing, we note that assuming convergence of the sum of the Hill functions that $f(0) = f'(0) = 0$. So, in that sense we see that the Hill case has some rigid structure at the origin but is flexible elsewhere. In the Logistic case if we don't use a negative constant we can get arbitrarily close to being $0$ at $x = 0$ however the positivity of the sigmoids ensures we are always positive in totality. Our conclusion here for both cases is that unlike the  Concave case, given a function we want to approximate, we have a constructive regression strategy (no need to identify atoms as in the Concave case) to generate estimating functions.
+Continuing, we note that assuming convergence of the sum of the Hill functions that $f(0) = f'(0) = 0$. So, in that sense we see that the Hill case has some rigid structure at the origin but is flexible elsewhere. In the Logistic case if we don't use a negative constant we can get arbitrarily close to being $0$ at $x = 0$ however the positivity of the sigmoids ensures we are always positive in totality. Our conclusion here for both cases is that unlike the Concave case, given a function we want to approximate, we have a constructive regression strategy (no need to identify atoms as in the Concave case) to generate estimating functions.
 
 ## 3. Applied modeling {#modeling}
 
@@ -231,7 +231,7 @@ In this section we discuss two strategies for estimating saturation curves in th
 
 ### Strategy 1: Non-negative least squares {#nnls}
 
-We first consider the generalized version of our problem without the assumptions that our function vanishes at $0$ and has an asymptote at infinity. To do this we discretize the problem by selecting a log spaced grid $B$ of points $(b_{1}, b_{2},..,b_{N})$, where the $N$ (say $N \text{~} 200$) points are chosen from a plausible range for a specific marketing channel. These $N$ points play the role of the atomic approximation from Lemma 2. If we let our regression pairs be $(x_{i}, y_{i})$ where the $x_{i}$ are spend levels and the $y_{i}$ are estimated levels of incremental outcomes, we can form a design matrix $X_{ij} = 1 - e^{-x_{i}b_{j}}$. If we let $Y$ denote the vector of our $y_{i}$ and $a$ denote the vector corresponding to our $a_{j} \geq 0$ (recall our summands are of the form $a_{j}(1 - e^{-b_{j}x})$ ) we have the problem:
+We first consider the generalized version of our problem without the assumptions that our function vanishes at $0$ and has an asymptote at infinity. To do this we discretize the problem by selecting a log spaced grid $B$ of points $(b_{1}, b_{2},..,b_{N})$, where the $N$ (say $N \sim 200$) points are chosen from a plausible range for a specific marketing channel. These $N$ points play the role of the atomic approximation from Lemma 2. If we let our regression pairs be $(x_{i}, y_{i})$ where the $x_{i}$ are spend levels and the $y_{i}$ are estimated levels of incremental outcomes, we can form a design matrix $X_{ij} = 1 - e^{-x_{i}b_{j}}$. If we let $Y$ denote the vector of our $y_{i}$ and $a$ denote the vector corresponding to our $a_{j} \geq 0$ (recall our summands are of the form $a_{j}(1 - e^{-b_{j}x})$ ) we have the problem:
 
 $$ \arg\min_{a \in \mathbb{R}^{N}_{\geq 0}}\Vert{}Y - Xa\Vert{}_2^2, $$
 
@@ -314,7 +314,7 @@ plt.close(fig)
 <figure>
   <img class="plot"
        src="{{ '/assets/images/fig1_singular_values.png' | relative_url }}"
-       alt="Singular values of the design matrix, normalised by the largest, on a log scale. The spectrum falls about sixteen orders of magnitude over the first twenty-five indices before flattening at machine precision."
+       alt="Singular values of the design matrix, normalized by the largest, on a log scale. The spectrum falls about sixteen orders of magnitude over the first twenty-five indices before flattening at machine precision."
        width="960" height="640" loading="lazy">
   <figcaption>
     The spectrum decays to machine precision by roughly the twenty-fifth
@@ -323,7 +323,7 @@ plt.close(fig)
   </figcaption>
 </figure>
 
-The results in this example  show that our rates can be indistinguishable and do not uniquely determine our system. Continuing, we fit our non-negative least squares model between our design matrix $X$ and observed values $y$. We define an atom $a$ here as active if it exceeds $10^{-10}$, otherwise we discard it.
+The results in this example show that our rates can be indistinguishable and do not uniquely determine our system. Continuing, we fit our non-negative least squares model between our design matrix $X$ and observed values $y$. We define an atom $a$ here as active if it exceeds $10^{-10}$, otherwise we discard it.
 
 ```python
 NNLS_MAXITER = 50 * NUM_DECAY_CANDIDATES
@@ -337,7 +337,7 @@ print("  recovered (rate, weight):",
       [(round(b_grid[j], 2), round(a_hat[j], 3)) for j in active])
 print(f"  true       (rate, weight): {[(b, a) for a, b in TRUE_ATOMS]}")
 ```
-In this example we have $5$ active atoms ($a_{i}$ values) out our inital $200$ possible candidates. This is a win and demonstrates that despite possible identifiability issues with the rates, our solution space can be sparse. To further understand our system we will consider what happens when we perturb our data slightly. We will test this by re-sampling the rows of $X$, fitting these values against their correpsponding values in $y$.  
+In this example we have $5$ active atoms ($a_{i}$ values) out of our initial $200$ possible candidates. This is a win and demonstrates that despite possible identifiability issues with the rates, our solution space can be sparse. To further understand our system we will consider what happens when we perturb our data slightly. We will test this by re-sampling the rows of $X$, fitting these values against their corresponding values in $y$.  
 
 ```python
 NUM_BOOTSTRAP_REPLICATES = 500
@@ -473,7 +473,7 @@ plt.close(fig)
   </figcaption>
 </figure>
 
-We again see that despite rarely recovering the true rates, our fits are quite tight within the observed spend window. Outside of it however, we see more disagreement. This matches typical advice from open source model that advises against extrapolating beyond the observed spend window. Finally, let's look at the distribution of our active atoms amongst our bootstrap samples.
+We again see that despite rarely recovering the true rates, our fits are quite tight within the observed spend window. Outside of it however, we see more disagreement. This matches typical advice from open source models that advise against extrapolating beyond the observed spend window. Finally, let's look at the distribution of our active atoms amongst our bootstrap samples.
 
 <!-- 
 ```python
@@ -502,6 +502,8 @@ fig.tight_layout()
 fig.savefig("fig4_atom_stability.png", dpi=160)
 plt.close(fig)
 ```
+-->
+
 <figure>
   <img class="plot"
        src="{{ 'assets/images/fig4_atom_stability.png' | relative_url }}"
@@ -554,11 +556,11 @@ print(f"implied f(2.0) across it: "
 
 ### Strategy 2: Tikhonov regularization {#tikhonov}
 
-Using the same notation as above, we again consider the design matrix X with entries given by $X_{ij} = 1 - e^{-x_{i}b_{j}}$, $Y$ is the vector of our $y_{i}$, and $a$ denote the vector corresponding to our $a_{j} \geq 0$. We again attempt to reduce this to a non-negative least squares problem however this time we introduce a penalty operator $L$ and consider the optimization problem:
+Using the same notation as above, we again consider the design matrix $X$ with entries given by $X_{ij} = 1 - e^{-x_{i}b_{j}}$, $Y$ is the vector of our $y_{i}$, and $a$ denote the vector corresponding to our $a_{j} \geq 0$. We again attempt to reduce this to a non-negative least squares problem however this time we introduce a penalty operator $L$ and consider the optimization problem:
 
 $$ \arg\min_{a \in \mathbb{R}^{N}_{\geq 0}} \Vert{}Y - Xa\Vert{}_2^2 + \alpha\Vert{}La\Vert{}_2^2, $$  
 
-where $\alpha > 0$ is our regularization parameter. Here our penalty operator L can be either the identtity matrix (correponding in this case to a more typical $L2$ error) or say a matrix correpsonding to second derivative estimated with finite differences to enforce a level of smoothness. Concretely, we could write in the latter case:
+where $\alpha > 0$ is our regularization parameter. Here our penalty operator $L$ can be either the identity matrix (corresponding in this case to a more typical $L2$ error) or say a matrix corresponding to second derivative estimated with finite differences to enforce a level of smoothness. Concretely, we could write in the latter case:
 
 $$
 L = \begin{bmatrix}
@@ -576,7 +578,7 @@ Continuing, we can choose the value of $\alpha$ using a grid search and K-Fold c
 1. The concave case is rigid, but hard to identify.
     As we have seen, the closure of the concave case is the Bernstein functions, so this class has a precise, characterizable shape. The price to pay for this structure however, is the necessity of recovering the underlying measure $\mu$ from noisy data: we are compounding an ill-posed inverse problem (Laplace inversion from non-negative real-line data) by observing only a bounded spend interval. 
 2. The S-shaped case is flexible but erases the shape.
-    The closure of the functions we looked at here take is a much broader class, continuous monotone functions, however we have a constructive strategy to create approximations to the desired amount of accuracy. That being said, the S shape is generally not preserved: this approach recovers a monotonic curve and not necessarily meaningful aspects of it. The concave and S-shaped cases therefore differ in how much shape they impose, not in their ability to recover it. Fitting a sum of sigmoids confirms monotonicity, not S-shapedness — the inflection point is an artifact of the fit, not evidence from the data.
+    The closure of the functions we looked at here take on a broader class, continuous monotone functions, however we have a constructive strategy to create approximations to the desired amount of accuracy. That being said, the S shape is generally not preserved: this approach recovers a monotonic curve and not necessarily meaningful aspects of it. The concave and S-shaped cases therefore differ in how much shape they impose, not in their ability to recover it. Fitting a sum of sigmoids confirms monotonicity, not S-shapedness — the inflection point is an artifact of the fit, not evidence from the data.
     In the concave case different choices of pairs $(a_{i}, b_{i})$ can produce similar curves over the observed spend range. This means that it is unwise to focus too much on individual parameters and instead on fitted curves and derived quantities such as marginal returns. Individual decay rates can be noisy and claimed precision for any media channel warrants skepticism.
 3. Practical starting points.
     In the concave case, start with a small grid of candidate rates and solve non-negative least squares. The problem is convex, and its active-set structure bounds the number of non-zero weights by the number of observations — so the fit is sparse by construction, not by choice. If insufficient, Tikhonov regularization offers a smoothing alternative. In both cases, check results for stability (is the design matrix degenerate or do small perturbations in data lead to large changes in curves?) before drawing conclusions.
