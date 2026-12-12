@@ -170,7 +170,7 @@ $$\frac{f(t)}{A} = 1 - \mathop{\mathbb{E}}(e^{-tB}), \ \ B \sim \frac{\mu}{A}.$$
 
 So, we can think of our Concave case as mixtures of exponential distributions whose rates are draws from our re-scaled measure $\mu$ and whose curve is the expectation. Putting our observations together, our problem now becomes identifying $\mu$ given our measurements pairs of spend data vs. returns. This however is known to be an ill-posed problem: up to scaling, we are essentially asking if we can invert a Laplace transform using data only from the real-line, which although possible (the Post-Widder Inversion Formula<sup id="cite-6"><a href="#ref-6">6</a></sup> for example), numerical methods are well known to be ill-posed due to small perturbations in data leading to drastically different outcomes<sup id="cite-7"><a href="#ref-7">7</a></sup>. 
 
-Thus, because marketing data, even in cases with large variations in spend (to make matters worse, in practice we typically do not see large variations in spend), are assuredly noisy, such exact methods are not promising. This gives a more precise explanation, in addition to marketer intuition, as to why identification of saturation curves is difficult. All hope is not lost however, instead we turn this into an estimation problem, which we discuss at the end of this note.
+Thus, because marketing data, even in cases with large variations in spend (to make matters worse, in practice we typically do not see large variations in spend), are assuredly noisy, such exact methods are not promising. This gives a more another explanation, in addition to marketer intuition, as to why identification of saturation curves is difficult. All hope is not lost however, instead we turn this into an estimation problem, which we discuss at the end of this note.
  <br>
 
 ### 2.2 S-shaped saturation curves {#s-shaped}
@@ -221,7 +221,9 @@ Next, observe that the members of both familes can be described conveniently in 
 * **Logistic**: $L(x) = \frac{1}{1 + e^{-a(x - b)}}$, for $a, b \geq 0$, so, $L(x) = \sigma(a(x - b))$ 
 
 
-In the Hill case, our argument needs a slight adjustment. The lemma applies in $z = \log(x)$ on $[\log(\alpha), \log(\beta)]$, and hence compact intervals of $[\alpha, \beta] \subset (0, \infty)$. We can extend to $0$ however through monotonicity: if $f$ is the function we are approximating then since $f(0) = 0$ we can take our approximating sum sufficiently small on $[0, \delta]$ for any $\delta > 0$ ensuring they are close. Continuing, we note that assuming convergence of the sum of the Hill functions that $f(0) = f'(0) = 0$. So, in that sense we see that the Hill case has some rigid structure at the origin but is flexible elsewhere. In the Logistic case if we don't use a negative constant we can get arbitrarily close to being $0$ at $x = 0$ however the positivity of the sigmoids ensures we are always positive in totality. Our conclusion here for both cases is that unlike the  Concave case, given a function we want to approximate, we have a constructive regression strategy (no need to identify atoms as in the Concave case) to generate estimating functions.
+In the Hill case, our argument needs a slight adjustment. The lemma applies in $z = \log(x)$ on $[\log(\alpha), \log(\beta)]$, and hence compact intervals of $[\alpha, \beta] \subset (0, \infty)$. We can extend to $0$ however through monotonicity: if $f$ is the function we are approximating then since $f(0) = 0$ we can take our approximating sum sufficiently small on $[0, \delta]$ for any $\delta > 0$ ensuring they are close. 
+
+Continuing, we note that assuming convergence of the sum of the Hill functions that $f(0) = f'(0) = 0$. So, in that sense we see that the Hill case has some rigid structure at the origin but is flexible elsewhere. In the Logistic case if we don't use a negative constant we can get arbitrarily close to being $0$ at $x = 0$ however the positivity of the sigmoids ensures we are always positive in totality. Our conclusion here for both cases is that unlike the  Concave case, given a function we want to approximate, we have a constructive regression strategy (no need to identify atoms as in the Concave case) to generate estimating functions.
 
 ## 3. Applied modeling {#modeling}
 
@@ -473,6 +475,7 @@ plt.close(fig)
 
 We again see that despite rarely recovering the true rates, our fits are quite tight within the observed spend window. Outside of it however, we see more disagreement. This matches typical advice from open source model that advises against extrapolating beyond the observed spend window. Finally, let's look at the distribution of our active atoms amongst our bootstrap samples.
 
+<!-- 
 ```python
 fig, ax = plt.subplots(figsize=(7, 3.8))
 
@@ -508,7 +511,7 @@ plt.close(fig)
     Distribution of activated atoms. Despite the fact that we rarely recover the true atoms, our fit is good in sample.
   </figcaption>
 </figure>
-
+<!-- 
 ```python
 # Tertiary modeling method
 
@@ -546,20 +549,27 @@ print(f"\nidentified set for A (within 2% of best fit): "
       f"[{min(A for A, _ in ident):.2f}, {max(A for A, _ in ident):.2f}]")
 print(f"implied f(2.0) across it: "
       f"[{min(f for _, f in ident):.3f}, {max(f for _, f in ident):.3f}]")
-```
+``` --> 
 
 
 ### Strategy 2: Tikhonov regularization {#tikhonov}
 
-Consider $g \geq 0$ such that:
+Using the same notation as above, we again consider the design matrix X with entries given by $X_{ij} = 1 - e^{-x_{i}b_{j}}$, $Y$ is the vector of our $y_{i}$, and $a$ denote the vector corresponding to our $a_{j} \geq 0$. We again attempt to reduce this to a non-negative least squares problem however this time we introduce a penalty operator $L$ and consider the optimization problem:
 
-$$F(s) = \int_{0}^{\infty}(1 - e^{-st})g(t)dt,$$
+$$ \arg\min_{a \in \mathbb{R}^{N}_{\geq 0}} \Vert{}Y - Xa\Vert{}_2^2 + \alpha\Vert{}La\Vert{}_2^2, $$  
 
-and instead of trying to invert this relationship directly we again discretize. Take a log-spaced grid $t_1, \dots, t_M$ on $(0, \infty)$ and approximate the integral by a quadrature sum, giving a matrix $A$ with $A_{ij} = (1 - e^{-s_i t_j})w_j$ for quadrature weights $w_j$. We then solve:
+where $\alpha > 0$ is our regularization parameter. Here our penalty operator L can be either the identtity matrix (correponding in this case to a more typical $L2$ error) or say a matrix correpsonding to second derivative estimated with finite differences to enforce a level of smoothness. Concretely, we could write in the latter case:
 
-$$ \min_{g > 0}\Vert{}Ag - y\Vert{}_2^2 + \alpha\Vert{}Lg\Vert{}_2^2, $$  
+$$
+L = \begin{bmatrix}
+1 & -2 & 1 & 0 & \cdots & 0 \\
+0 & 1 & -2 & 1 & \cdots & 0 \\
+\vdots & & \ddots & \ddots & \ddots & \vdots \\
+0 & \cdots & 0 & 1 & -2 & 1
+\end{bmatrix}
+$$
 
-where $\alpha > 0$ is our regularization parameter and $L$ is a penalty operator (say a second derivative estimated with finite differences) to enforce smoothness (think about a spline penalty for example). Tikhonov Regularization can be thought of as the smoothing alternative to Non-Negative Least Squares (a reasonable first approach).
+Continuing, we can choose the value of $\alpha$ using a grid search and K-Fold cross validation strategy. Tikhonov Regularization can be thought of as the smoothing alternative to Non-Negative Least Squares (a reasonable first approach). In our example above we saw that our solutions tended to be sparse however, this can be used as an alternative when needed. 
 
 ## 4. Takeaways {#takeaways}
 
